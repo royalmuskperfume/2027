@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#FBF6EC"/>
+  <!-- Royal Musk bottle emblem, simplified vector version of the logo mark -->
+  <g fill="none" stroke="#1B477D" stroke-linecap="round" stroke-linejoin="round">
+    <!-- diamond above the bottle -->
+    <path d="M256 34 L294 76 L256 118 L218 76 Z" fill="#1B477D" stroke="none"/>
+    <!-- bottle / droplet outline -->
+    <path d="M256 148 C205 193 172 234 172 292 C172 362 208 414 256 414 C304 414 340 362 340 292 C340 234 307 193 256 148 Z" stroke-width="30"/>
+    <!-- inner swoosh -->
+    <path d="M262 218 C234 252 220 276 220 302 C220 332 238 354 264 354" stroke-width="22"/>
+  </g>
+</svg>
