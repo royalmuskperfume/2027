@@ -482,6 +482,32 @@ h1{font-size:clamp(1.9rem,5.2vw,3.4rem)!important;line-height:1.15!important}
   .lbar{font-size:.58rem!important}
 }
 
+/* Customer Reviews — 2026-12-29 (dark blue + ivory, minimalist) */
+.reviews{max-width:760px;margin:0 auto 64px;padding:56px 6vw 8px;text-align:center;scroll-margin-top:160px}
+.reviews .eyebrow::after{margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.reviews h2{font-size:clamp(2rem,5vw,3rem);margin:12px 0 18px}
+.rev-summary .rev-stars{font-size:1.6rem;letter-spacing:.18em;color:var(--gold)}
+.rev-summary p{margin:8px 0 0;color:#cfc9bc;font-size:.92rem}
+.rev-list{text-align:left;margin-top:28px;display:grid;gap:16px}
+.rev-item{padding:20px 22px;background:#12141a;border:1px solid rgba(232,209,154,.3);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.rev-item .rev-stars{color:var(--gold);letter-spacing:.15em}
+.rev-item b{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem}
+.rev-item .rev-meta{font-size:.72rem;color:#9a9a9a;letter-spacing:.08em;margin:4px 0 8px}
+.rev-item p{margin:0;color:#d8d2c2;font-size:.92rem;line-height:1.6}
+.rev-form{margin-top:32px;padding:28px 24px;background:#0d0f13;border:1px solid rgba(232,209,154,.3);text-align:left}
+.rev-form h3{font-size:1.6rem;margin:0 0 16px;text-align:center}
+.rev-form label{display:block;margin:0 0 14px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#bdb8ac}
+.rev-form input,.rev-form select,.rev-form textarea{width:100%;margin-top:6px;padding:12px;background:#12141a;border:1px solid rgba(232,209,154,.35);color:var(--ivory);font:inherit;font-size:.92rem;letter-spacing:0;text-transform:none;border-radius:2px}
+.rev-rate{border:0;margin:0 0 14px;padding:0}
+.rev-rate legend{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#bdb8ac}
+.rev-star-pick{display:flex;gap:6px;margin-top:8px}
+.rev-star-pick button{background:none;border:0;padding:0;font-size:1.9rem;line-height:1;color:var(--gold);cursor:pointer}
+.rev-star-pick button.on{color:var(--gold)}
+.rev-rate small{display:block;margin-top:6px;color:#9a9a9a;font-size:.75rem}
+.rev-form .btn{width:100%}
+.rev-ok{color:var(--gold);font-weight:600;margin:12px 0 0;text-align:center}
+@media(max-width:820px){.reviews{padding:40px 6vw 8px;margin-bottom:40px}}
+
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.view{display:block}</style></noscript>
 </head>
@@ -502,9 +528,26 @@ h1{font-size:clamp(1.9rem,5.2vw,3.4rem)!important;line-height:1.15!important}
     <div class="eyebrow">Fragrance Beyond Time · Eau de Parfum</div>
     <h1>Royal Musk Perfumes — Allure Black &amp; Pink Blossom Perfume in Pakistan</h1>
     <p class="sub">Allure Black and Pink Blossom Eau de Parfum in Pakistan — woody spicy and fruity floral, in 30 ml, 50 ml and 5 ml testers from PKR 499. Order online with Cash on Delivery, Easypaisa or bank transfer.</p>
-    <div class="hero-cta"><a class="btn gold" href="#catalog">Shop the Collection</a><a class="btn wa" href="https://wa.me/923199637588?text=Assalamualaikum%20ROYAL%20MUSK!%0A%0AI%20want%20to%20order%20a%20perfume.">Order on WhatsApp</a></div>
+    <div class="hero-cta"><a class="btn gold" href="#catalog">Shop the Collection</a><a class="btn wa" href="https://wa.me/923199637588?text=Assalamualaikum%20ROYAL%20MUSK!%0A%0AI%20want%20to%20order%20a%20perfume.">Order on WhatsApp</a><a class="btn ghost" href="#reviews">Write a Review</a></div>
     <p class="trust">Cash on Delivery &middot; Easypaisa &middot; Bank Transfer &middot; 5 ml Testers Available</p>
   </div>
+  <section class="reviews" id="reviews">
+    <div class="eyebrow">Customer Reviews</div>
+    <h2>What Our Customers Say</h2>
+    <div class="rev-summary" id="rev-summary"><span class="rev-stars" aria-label="No reviews yet">&#9734;&#9734;&#9734;&#9734;&#9734;</span><p>No reviews yet &mdash; be the first to share yours.</p></div>
+    <div class="rev-list" id="rev-list"></div>
+    <form class="rev-form" id="rev-form">
+      <h3>Write a Review</h3>
+      <label>Your Name<input id="rv-name" required autocomplete="name" placeholder="Your name"></label>
+      <label>Product<select id="rv-prod"><option value="">Select a product (optional)</option><option>Allure Black</option><option>Pink Blossom</option><option>Combo Offer</option><option>Tester 5 ml</option></select></label>
+      <fieldset class="rev-rate"><legend>Your Rating</legend><span class="rev-star-pick" id="rv-stars"><button type="button" data-v="1" aria-label="1 star">&#9734;</button><button type="button" data-v="2" aria-label="2 stars">&#9734;</button><button type="button" data-v="3" aria-label="3 stars">&#9734;</button><button type="button" data-v="4" aria-label="4 stars">&#9734;</button><button type="button" data-v="5" aria-label="5 stars">&#9734;</button></span><small id="rv-rate-hint">Tap a star to rate</small></fieldset>
+      <label>Your Review<textarea id="rv-text" rows="4" required placeholder="How was your Royal Musk perfume?"></textarea></label>
+      <div class="err" id="rv-err"></div>
+      <button class="btn gold" type="submit">Submit Review</button>
+      <p class="fnote">Your review will be sent to Royal Musk on WhatsApp for verification.</p>
+      <p class="rev-ok" id="rv-ok" style="display:none">Thank you! Your review has been sent to Royal Musk on WhatsApp.</p>
+    </form>
+  </section>
   <div class="pgrid">
     <div class="pc rv"><span class="tg">New Year Launch Sale</span><div class="im"><img class="tstimg" data-img="royal-musk-allure-black-tester-5ml.webp" width="640" height="640" loading="lazy" decoding="async" alt="Royal Musk Allure Black perfume tester 5 ml in Pakistan"></div>
       <div class="bd"><h3>Allure Black</h3><p style="margin:4px 0 0;font-size:.84rem;color:#bdb8ac">5 ml tester.</p>
@@ -769,6 +812,45 @@ document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay
 
 /* premium 3D tilt on product cards (pointer devices only, no touch / reduced motion) */
 (function(){var fine=window.matchMedia&&matchMedia('(pointer:fine)').matches;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!fine||rm)return;document.querySelectorAll('.pgrid .pc').forEach(function(card){card.addEventListener('mousemove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='translateY(-8px) perspective(900px) rotateY('+(x*6).toFixed(2)+'deg) rotateX('+(-y*6).toFixed(2)+'deg)'});card.addEventListener('mouseleave',function(){card.style.transform=''})})})();
+
+/* customer reviews — stored on this device only (localStorage) + sent to the seller on WhatsApp for verification */
+(function(){
+var KEY='royalMuskReviews';
+function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function stars(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'☆';return s}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function render(){
+  var list=load(),box=$('#rev-list'),sum=$('#rev-summary');
+  if(!list.length){box.innerHTML='';sum.innerHTML='<span class="rev-stars" aria-label="No reviews yet">☆☆☆☆☆</span><p>No reviews yet — be the first to share yours.</p>';return}
+  var avg=list.reduce(function(a,r){return a+r.rating},0)/list.length;
+  sum.innerHTML='<span class="rev-stars" aria-label="'+avg.toFixed(1)+' out of 5 stars">'+stars(Math.round(avg))+'</span><p>'+avg.toFixed(1)+' out of 5 — based on '+list.length+' review'+(list.length>1?'s':'')+' on this device.</p>';
+  box.innerHTML=list.slice().reverse().map(function(r){
+    return '<div class="rev-item"><span class="rev-stars">'+stars(r.rating)+'</span><br><b>'+esc(r.name)+'</b><div class="rev-meta">'+esc(r.date)+(r.product?' · '+esc(r.product):'')+'</div><p>'+esc(r.text)+'</p></div>';
+  }).join('');
+}
+var rating=0,starsEl=$('#rv-stars');
+if(starsEl){starsEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;rating=parseInt(b.getAttribute('data-v'),10)||0;starsEl.querySelectorAll('button').forEach(function(x){x.textContent=parseInt(x.getAttribute('data-v'),10)<=rating?'★':'☆'});$('#rv-rate-hint').textContent=rating+' out of 5 stars'})}
+var form=$('#rev-form');
+if(form){form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=$('#rv-name').value.trim(),t=$('#rv-text').value.trim(),p=$('#rv-prod').value,err=$('#rv-err');
+  if(!n){err.textContent='Please enter your name.';return}
+  if(!rating){err.textContent='Please tap a star to choose your rating.';return}
+  if(!t){err.textContent='Please write your review.';return}
+  err.textContent='';
+  var r={name:n,rating:rating,product:p,text:t,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+  var list=load();list.push(r);try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e2){}
+  render();
+  var msg='Assalamualaikum ROYAL MUSK!\n\nNEW CUSTOMER REVIEW\n\nName: '+n+'\nRating: '+rating+' out of 5 stars'+(p?'\nProduct: '+p:'')+'\nReview: '+t+'\n\nPlease verify and publish this review.';
+  var u='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg);
+  var w=window.open(u,'_blank');if(w)w.opener=null;else location.href=u;
+  $('#rv-ok').style.display='block';
+  form.reset();rating=0;
+  starsEl.querySelectorAll('button').forEach(function(x){x.textContent='☆'});
+  $('#rv-rate-hint').textContent='Tap a star to rate';
+})}
+render();
+})();
 
 </script>
 </body>
