@@ -81,6 +81,7 @@ footer p{margin:14px 0 4px;font-size:.8rem;color:#bdb8ac}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 .ghost{background:none;border:1px solid var(--gold);color:var(--gold)}.ghost:hover{background:rgba(232,209,154,.12)}
+.btn.navy{background:#0b1e3e;color:#f8f3e8;border:1px solid #0b1e3e}.btn.navy:hover{background:#1c4170}
 h1{background:linear-gradient(180deg,#fff7e0,#E8D19A 75%,#b99a52);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.04em}
 .eyebrow::after{content:"";display:block;width:64px;height:1px;margin:14px 0 0;background:linear-gradient(90deg,var(--gold),transparent)}
 @media(max-width:820px){.eyebrow::after{margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}}
@@ -625,6 +626,53 @@ header,header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!imp
 @media(max-width:1100px){#v-home .show#home{padding-top:148px!important}}
 @media(max-width:820px){#v-home .show#home{padding-top:156px!important}}
 @media(max-width:560px){#v-home .show#home{padding-top:168px!important}}
+
+/* Defect fixes 2026-12-29 (round 2) — root causes found by reading the file:
+   1) EYEBROW CLIPPED: the fixed chrome's height is NOT a fixed number.
+      .lbar is fixed at top:env(safe-area-inset-top) (viewport-fit=cover)
+      and wraps to 2-3 lines on phones; header is fixed at
+      top:calc(38px+safe-area) and wraps to two rows (logo+CTA / nav) at
+      <=600px. The 148/156/168px hero paddings ignore the safe-area inset
+      entirely, so on a notched phone the real chrome (lbar + header +
+      safe-area) can reach or pass the padding. Fix structurally, not with
+      more px: on phones the bar + header leave the fixed layer and sit in
+      normal flow, so they can never overlap the hero however tall they
+      wrap. Desktop keeps the fixed header, with safe-area-aware padding.
+   2) GHOST BUTTON: the old override targeted .btn.ghost but the button
+      still rendered pale gold — so the hero + showcase tester buttons now
+      use a dedicated .btn.navy class (solid #0b1e3e, ivory text) instead
+      of relying on the override chain. The "Get Updates" ghost buttons on
+      dark backgrounds are untouched.
+   4) BLANK GAPS: .sc3d-step{min-height:36vh} (28vh at <=820) with a
+      ~1920px-tall viewport is ~690px per step, so each ~80px note sits
+      centred in ~300px of blank above and below — that is the blank
+      before TOP NOTES / HEART NOTES and before Pink Blossom. Plus
+      #home.show{padding-bottom:150px} added 150px of blank ivory under
+      the hero image, and the banner mask faded the bottom 14% of the
+      image. Step heights are now capped in px, section padding and hero
+      bottom padding trimmed, banner fade reduced. */
+#v-home .show#home .hero-cta .btn.navy,.sc3d-cta .btn.navy{background:#0b1e3e!important;color:#f8f3e8!important;border:1px solid #0b1e3e!important}
+#v-home .show#home .hero-cta .btn.navy:hover,.sc3d-cta .btn.navy:hover{background:#1c4170!important}
+.sc3d-step{min-height:min(36vh,300px)!important}
+.sc3d{padding:56px 6vw!important}
+.sc3d-head{margin-bottom:24px!important}
+#home.show{padding-bottom:56px!important}
+.tban img{-webkit-mask-image:linear-gradient(#000 92%,transparent)!important;mask-image:linear-gradient(#000 92%,transparent)!important}
+@media(max-width:820px){
+  .lbar,header,header.sc{position:static!important;top:auto!important}
+  body{padding-top:0!important}
+  #v-home .show#home{padding-top:56px!important}
+  #home.show{padding-bottom:48px!important}
+  .sc3d-stage{top:12px!important}
+  .sc3d-step{min-height:min(28vh,220px)!important}
+  html{scroll-padding-top:24px!important}
+  section[id],.view[id],.page{scroll-margin-top:24px!important}
+}
+@media(min-width:821px){
+  #v-home .show#home{padding-top:calc(148px + env(safe-area-inset-top,0px))!important}
+  html{scroll-padding-top:calc(180px + env(safe-area-inset-top,0px))!important}
+  section[id],.view[id],.page{scroll-margin-top:calc(180px + env(safe-area-inset-top,0px))!important}
+}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.view{display:block}</style></noscript>
 </head>
@@ -644,7 +692,7 @@ header,header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!imp
     <div class="eyebrow">Fragrance Beyond Time · Eau de Parfum</div>
     <h1>Royal Musk Perfumes — <em class="it">Allure Black &amp; Pink Blossom</em> Perfume in Pakistan</h1>
     <p class="sub">Allure Black and Pink Blossom Eau de Parfum in Pakistan — woody spicy and fruity floral, in 30 ml, 50 ml and 5 ml testers from PKR 499. Order online with Cash on Delivery, Easypaisa or bank transfer.</p>
-    <div class="hero-cta"><a class="btn gold" href="#catalog">Shop the Collection</a><a class="btn wa" href="https://wa.me/923199637588?text=Assalamualaikum%20ROYAL%20MUSK!%0A%0AI%20want%20to%20order%20a%20perfume.">Order on WhatsApp</a><a class="btn ghost" href="#reviews">Write a Review</a></div>
+    <div class="hero-cta"><a class="btn gold" href="#catalog">Shop the Collection</a><a class="btn wa" href="https://wa.me/923199637588?text=Assalamualaikum%20ROYAL%20MUSK!%0A%0AI%20want%20to%20order%20a%20perfume.">Order on WhatsApp</a><a class="btn navy" href="#reviews">Write a Review</a></div>
     <p class="trust">Cash on Delivery &middot; Easypaisa &middot; Bank Transfer &middot; 5 ml Testers Available</p>
   </div>
   <div class="tban"><img data-img="royal-musk-perfume-collection-banner.webp" width="1400" height="933" fetchpriority="high" alt="Royal Musk Allure Black and Pink Blossom perfumes in Pakistan — Fragrance Beyond Time"></div>
@@ -664,7 +712,7 @@ header,header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!imp
         <div class="sc3d-step"><small>Top Notes · Opening</small><p>Bergamot · Mandarin · Coriander · Lemon</p></div>
         <div class="sc3d-step"><small>Heart Notes · Middle</small><p>Cedarwood · Vetiver · Spicy Accords · Pepper</p></div>
         <div class="sc3d-step"><small>Base Notes · Dry Down</small><p>Tonka Bean · Cistus Labdanum · Sandalwood · Amber · Musk</p></div>
-        <div class="sc3d-step sc3d-buy"><small>Your Bottle</small><p>30 ml — PKR 2,499 · 50 ml — PKR 4,999 · 5 ml tester — PKR 599</p><div class="sc3d-cta"><a class="btn gold" data-buy data-p="a50" href="https://wa.me/923199637588?text=Hello%20Royal%20Musk%2C%20I%20want%20to%20order%3A%20Allure%20Black%20%E2%80%94%2050%20ml%20%E2%80%94%20PKR%204%2C999" target="_blank" rel="noopener">Order Allure Black — 50 ml</a><a class="btn ghost" data-buy data-p="tester" href="https://wa.me/923199637588?text=Hello%20Royal%20Musk%2C%20I%20want%20to%20order%3A%20Allure%20Black%20Tester%20%E2%80%94%205%20ml%20%E2%80%94%20PKR%20599" target="_blank" rel="noopener">Try the 5 ml Tester — PKR 599</a></div></div>
+        <div class="sc3d-step sc3d-buy"><small>Your Bottle</small><p>30 ml — PKR 2,499 · 50 ml — PKR 4,999 · 5 ml tester — PKR 599</p><div class="sc3d-cta"><a class="btn gold" data-buy data-p="a50" href="https://wa.me/923199637588?text=Hello%20Royal%20Musk%2C%20I%20want%20to%20order%3A%20Allure%20Black%20%E2%80%94%2050%20ml%20%E2%80%94%20PKR%204%2C999" target="_blank" rel="noopener">Order Allure Black — 50 ml</a><a class="btn navy" data-buy data-p="tester" href="https://wa.me/923199637588?text=Hello%20Royal%20Musk%2C%20I%20want%20to%20order%3A%20Allure%20Black%20Tester%20%E2%80%94%205%20ml%20%E2%80%94%20PKR%20599" target="_blank" rel="noopener">Try the 5 ml Tester — PKR 599</a></div></div>
       </div>
     </div>
   </div>
@@ -684,7 +732,7 @@ header,header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!imp
         <div class="sc3d-step"><small>Top Notes · Opening</small><p>Pear Blossom · Italian Mandarin · Red Berries</p></div>
         <div class="sc3d-step"><small>Heart Notes · Middle</small><p>White Gardenia · Jasmine Absolute · Frangipani</p></div>
         <div class="sc3d-step"><small>Base Notes · Dry Down</small><p>Patchouli · Brown Sugar</p></div>
-        <div class="sc3d-step sc3d-buy"><small>Your Bottle</small><p>30 ml — PKR 2,350 · 50 ml — PKR 4,499 · 5 ml tester — PKR 499</p><div class="sc3d-cta"><a class="btn gold" data-buy data-p="pb50" href="https://wa.me/923199637588?text=Hello%20Royal%20Musk%2C%20I%20want%20to%20order%3A%20Pink%20Blossom%20%E2%80%94%2050%20ml%20%E2%80%94%20PKR%204%2C499" target="_blank" rel="noopener">Order Pink Blossom — 50 ml</a><a class="btn ghost" data-buy data-p="pink" href="https://wa.me/923199637588?text=Hello%20Royal%20Musk%2C%20I%20want%20to%20order%3A%20Pink%20Blossom%20Tester%20%E2%80%94%205%20ml%20%E2%80%94%20PKR%20499" target="_blank" rel="noopener">Try the 5 ml Tester — PKR 499</a></div></div>
+        <div class="sc3d-step sc3d-buy"><small>Your Bottle</small><p>30 ml — PKR 2,350 · 50 ml — PKR 4,499 · 5 ml tester — PKR 499</p><div class="sc3d-cta"><a class="btn gold" data-buy data-p="pb50" href="https://wa.me/923199637588?text=Hello%20Royal%20Musk%2C%20I%20want%20to%20order%3A%20Pink%20Blossom%20%E2%80%94%2050%20ml%20%E2%80%94%20PKR%204%2C499" target="_blank" rel="noopener">Order Pink Blossom — 50 ml</a><a class="btn navy" data-buy data-p="pink" href="https://wa.me/923199637588?text=Hello%20Royal%20Musk%2C%20I%20want%20to%20order%3A%20Pink%20Blossom%20Tester%20%E2%80%94%205%20ml%20%E2%80%94%20PKR%20499" target="_blank" rel="noopener">Try the 5 ml Tester — PKR 499</a></div></div>
       </div>
     </div>
   </div>
@@ -1028,14 +1076,27 @@ render();
   var secs=Array.prototype.slice.call(document.querySelectorAll('.sc3d'));
   if(!secs.length)return;
   function apply(){
-    var cy=window.innerHeight*0.5;
+    var vh=window.innerHeight||800, cy=vh*0.5;
     secs.forEach(function(sec){
-      var r=sec.getBoundingClientRect();
       var rot=sec.querySelector('.sc3d-rot');
-      if(rot&&!reduce){
-        var prog=Math.min(1,Math.max(0,(cy-r.top)/Math.max(1,r.height)));
-        var ry=(prog-0.5)*70, rx=(0.5-prog)*16; var sc=1+0.08*(1-Math.abs(prog-0.5)*2);
-        rot.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+      if(rot){
+        if(reduce){rot.style.transform='rotateY(-18deg) rotateX(4deg)';}
+        else{
+          /* Rotation root cause (round 2): the old code drove the turn from
+             the WHOLE section rect (prog=(cy-r.top)/r.height). The section
+             is ~1700px tall on a phone, so the +/-35deg sweep was spread
+             over ~1700px of scrolling (~2deg per 100px) — between any two
+             screenshots the bottle looked unchanged, and near the middle
+             (prog~0.5) it is vertical by design. Fix: drive the turn from
+             the bottle stage's OWN rect, so the full -40deg..+40deg sweep
+             happens while the bottle itself crosses the screen. */
+          var st=sec.querySelector('.sc3d-stage')||rot;
+          var r=st.getBoundingClientRect();
+          var mid=r.top+r.height/2;
+          var p=Math.min(1,Math.max(-1,(cy-mid)/(vh*0.5)));
+          var ry=p*40, rx=-p*8; var sc=1+0.06*(1-Math.abs(p));
+          rot.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+        }
       }
       var steps=sec.querySelectorAll('.sc3d-step'), best=null, bd=1e9;
       steps.forEach(function(st){
