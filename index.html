@@ -609,6 +609,22 @@ header,header.sc{-webkit-backdrop-filter:none!important;backdrop-filter:none!imp
   .catband .pgrid{grid-template-columns:1fr!important}
 }
 
+
+/* Live-check fixes 2026-12-29 (mobile ~886px): 1) sticky header+lbar (~120-140px tall on phones)
+   clipped the hero eyebrow under the 118px hero padding — raise hero top padding on
+   tablet/phone widths. 2) WRITE A REVIEW ghost pill was pale gold on ivory — solid navy
+   fill with ivory text. 4) empty gaps: catalog bottom padding 150px + pay top padding,
+   notes 100px top+bottom x2, showcase/soon padding — trimmed to normal editorial spacing. */
+#v-home .show#home .hero-cta .btn.ghost{background:#0b1e3e!important;color:#f8f3e8!important;border:1px solid #0b1e3e!important}
+#v-home .show#home .hero-cta .btn.ghost:hover{background:#1c4170!important}
+.catband{padding-bottom:84px!important}
+#v-home .notes{padding:60px 6vw!important}
+#v-home .notes h2{margin-bottom:28px!important}
+.sc3d{padding:72px 6vw!important}
+#v-home .soon{padding:72px 6vw 80px!important}
+@media(max-width:1100px){#v-home .show#home{padding-top:148px!important}}
+@media(max-width:820px){#v-home .show#home{padding-top:156px!important}}
+@media(max-width:560px){#v-home .show#home{padding-top:168px!important}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.view{display:block}</style></noscript>
 </head>
@@ -1018,8 +1034,8 @@ render();
       var rot=sec.querySelector('.sc3d-rot');
       if(rot&&!reduce){
         var prog=Math.min(1,Math.max(0,(cy-r.top)/Math.max(1,r.height)));
-        var ry=(prog-0.5)*36, rx=(0.5-prog)*10;
-        rot.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
+        var ry=(prog-0.5)*70, rx=(0.5-prog)*16; var sc=1+0.08*(1-Math.abs(prog-0.5)*2);
+        rot.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
       }
       var steps=sec.querySelectorAll('.sc3d-step'), best=null, bd=1e9;
       steps.forEach(function(st){
@@ -1041,7 +1057,7 @@ render();
       var inView=false;
       secs.forEach(function(sec){var r=sec.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight)inView=true;});
       if(inView){
-        var s=Math.sin(t/1400)*6;
+        var s=Math.sin(t/1100)*10;
         floats.forEach(function(f){f.style.transform='translateY('+s.toFixed(1)+'px)';});
       }
       requestAnimationFrame(floatLoop);
